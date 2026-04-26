@@ -1,0 +1,111 @@
+{% extends "ideas/base.html" %}
+
+{% block content %}
+<section style="background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); padding: 80px 20px; border-radius: 30px; margin-bottom: 50px; border: 1px solid rgba(255,255,255,0.05); text-align: center; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: var(--primary); filter: blur(120px); opacity: 0.2;"></div>
+    
+    <h1 style="font-size: 3.5rem; margin-bottom: 20px;">
+        <span class="logo-imagi" style="font-size: 4rem;">imagi</span><span class="logo-nation" style="font-size: 3.5rem;">NATION</span>
+    </h1>
+    <p style="color: var(--text-muted); font-size: 1.25rem; max-width: 600px; margin: 0 auto 30px auto; line-height: 1.6;">
+        The decentralized repository for the next generation of <strong>AI, Software, and Creative Blueprints.</strong>
+    </p>
+    
+    <div style="display: flex; justify-content: center; gap: 20px;">
+        <a href="{% url 'post_idea' %}" class="btn-primary" style="padding: 15px 35px; font-size: 1rem;">Launch Blueprint</a>
+        <a href="#stats" style="padding: 15px 35px; border-radius: 12px; border: 1px solid var(--primary); color: var(--primary); text-decoration: none; font-weight: 700;">Explore Archive</a>
+    </div>
+</section>
+<section style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 80px 0; align-items: center;">
+    <div>
+        <h2 class="text-gradient" style="font-size: 2.2rem; margin-bottom: 20px;">A Sovereign State for the Mind</h2>
+        <p style="color: var(--text-main); font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px;">
+            <span class="logo-imagi" style="font-size: 1.5rem;">imagi</span><span class="logo-nation" style="font-size: 1.2rem;">NATION</span> 
+            isn't just a platform; it’s a digital ecosystem designed to capture the electricity of human thought. We believe that everyone is a specialized node in a vast creative network.
+        </p>
+        <p style="color: var(--text-muted); line-height: 1.6;">
+            Here, we dismantle the barriers between <strong>coding and literature</strong>, between <strong>data and art</strong>. In this nation, talent is the only currency, and collaboration is the law.
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="value-card">
+            <h4 style="color: var(--primary); margin: 0 0 10px 0;">Creative Autonomy</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Freedom to express ideas without the constraints of traditional silos.</p>
+        </div>
+        <div class="value-card">
+            <h4 style="color: var(--primary); margin: 0 0 10px 0;">Open Intellect</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Discussion-driven development where every voice refines the blueprint.</p>
+        </div>
+        <div class="value-card">
+            <h4 style="color: var(--primary); margin: 0 0 10px 0;">Unified Talent</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Connecting developers with writers and dreamers with engineers.</p>
+        </div>
+        <div class="value-card">
+            <h4 style="color: var(--primary); margin: 0 0 10px 0;">Secure Legacy</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">A permanent repository for your intellectual contributions.</p>
+        </div>
+    </div>
+</section>
+<div style="max-width: 800px; margin: 40px auto; padding: 0 20px;">
+    <header style="margin-bottom: 50px; text-align: center;">
+        <h1 class="text-gradient" style="font-size: 3rem; margin-bottom: 10px; letter-spacing: -1px;">The Feed</h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem;">Where ideas from the Nation come to life.</p>
+        
+        {% if current_category %}
+            <div style="margin-top: 20px; background: rgba(0, 210, 255, 0.05); display: inline-block; padding: 8px 20px; border-radius: 50px; border: 1px solid rgba(0, 210, 255, 0.2);">
+                <span style="color: var(--text-muted);">Filtering:</span> 
+                <strong style="color: var(--primary); margin-left: 5px;">{{ current_category }}</strong> 
+                <a href="{% url 'home' %}" style="color: #fb7185; text-decoration: none; margin-left: 15px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase;">✕ Clear</a>
+            </div>
+        {% endif %}
+        </header>
+        {% for idea in ideas %}
+            <div class="project-card" style="margin-bottom: 40px;">
+                <div class="project-card">
+        {% if idea.cover_image %}
+            <div style="width: 100%; height: 200px; overflow: hidden; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                <img src="{{ idea.cover_image.url }}" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        {% else %}
+            <div style="width: 100%; height: 200px; background: linear-gradient(45deg, #0f172a 25%, #1e293b 25%, #1e293b 50%, #0f172a 50%, #0f172a 75%, #1e293b 75%, #1e293b 100%); background-size: 40px 40px; border-radius: 12px; margin-bottom: 20px; border: 1px dashed rgba(0, 210, 255, 0.2); display: flex; align-items: center; justify-content: center;">
+                <span style="color: var(--primary); font-family: monospace; font-size: 0.8rem; letter-spacing: 2px;">NO_VISUAL_DATA</span>
+            </div>
+        {% endif %}
+
+        </div>
+
+            <h2 style="margin: 0 0 15px 0; font-size: 1.75rem; font-weight: 700;">
+                <a href="{% url 'idea_detail' idea.pk %}" style="text-decoration: none; color: var(--text-main); transition: 0.3s;">
+                    {{ idea.title }}
+                </a>
+            </h2>
+
+            <p style="color: var(--text-muted); line-height: 1.7; font-size: 1.05rem; margin-bottom: 25px;">
+                {{ idea.content|truncatewords:35 }}
+            </p>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px;">
+                <div style="display: flex; gap: 20px; font-size: 0.9rem; color: var(--text-muted);">
+                    {% if idea.looking_for_collaborators %}
+                        <span title="Collaborators Wanted" style="color: var(--accent);">🤝 Looking for Collaborators</span>
+                    {% endif %}
+                    <span>❤️ {{ idea.likes.count }}</span>
+                    <span>💬 {{ idea.comments.count }}</span>
+                </div>
+                
+                <a href="{% url 'idea_detail' idea.pk %}" class="text-gradient" style="text-decoration: none; font-size: 1rem; font-weight: 700;">
+                    View Project →
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <div style="text-align: center; padding: 100px 20px; background: var(--glass); border-radius: 24px; border: 1px dashed rgba(255,255,255,0.1);">
+            <div style="font-size: 3rem; margin-bottom: 20px;">🚀</div>
+            <h3 style="color: var(--text-main); margin-bottom: 10px;">The Nation is waiting...</h3>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">No ideas have been shared in this category yet.</p>
+            <a href="{% url 'post_idea' %}" class="btn-primary">Share the First Idea</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

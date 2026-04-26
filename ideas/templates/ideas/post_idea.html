@@ -1,0 +1,79 @@
+{% extends "ideas/base.html" %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 40px auto; padding: 0 20px;">
+    <div class="auth-card" style="max-width: 100%; animation: cardSlideUp 0.6s ease-out;">
+        
+        <h2 class="text-gradient" style="font-size: 2.2rem; margin-bottom: 10px; text-align: center; letter-spacing: -1px;">
+            Draft a New Blueprint
+        </h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 0.95rem;">
+            Fill in the technical specifications for your next big project.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div style="margin-bottom: 25px;">
+                    <label style="display: block; margin-bottom: 10px; font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px;">
+                        {{ field.label }}
+                    </label>
+                    
+                    {{ field }}
+                    
+                    {% if field.help_text %}
+                        <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 8px; line-height: 1.4;">
+                            {{ field.help_text }}
+                        </p>
+                    {% endif %}
+                    
+                    {% if field.errors %}
+                        <p style="color: #fb7185; font-size: 0.8rem; margin-top: 5px;">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 16px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 20px; cursor: pointer;">
+                Broadcast to the Nation
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{% url 'home' %}" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; border-bottom: 1px solid transparent; transition: 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">
+                ← Abort & Return to Feed
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom Styling for inputs */
+    input, textarea, select {
+        width: 100%;
+        padding: 14px;
+        background: rgba(15, 23, 42, 0.6) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 12px;
+        color: white !important;
+        font-family: inherit;
+        font-size: 1rem;
+        outline: none;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        border-color: var(--primary) !important;
+        background: rgba(15, 23, 42, 0.8) !important;
+        box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    input[type="file"] {
+        padding: 10px;
+        font-size: 0.8rem;
+        border: 1px dashed rgba(255, 255, 255, 0.2) !important;
+    }
+</style>
+{% endblock %}

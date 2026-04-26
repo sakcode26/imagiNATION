@@ -1,0 +1,136 @@
+{% extends "ideas/base.html" %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+    
+    <header style="background: var(--glass); backdrop-filter: blur(20px); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 35px; margin-bottom: 50px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); animation: cardSlideUp 0.5s ease-out;">
+        
+        <div style="width: 130px; height: 130px; border-radius: 30px; overflow: hidden; box-shadow: 0 15px 30px rgba(0, 210, 255, 0.2); border: 2px solid rgba(0, 210, 255, 0.3);">
+            {% if user_profile.profile.image %}
+                <img src="{{ user_profile.profile.image.url }}">
+            {% else %}
+                <div>{{ user_profile.username|first|upper }}</div>
+            {% endif %}
+        </div>
+
+        <div style="width: 130px; height: 130px; border-radius: 30px; overflow: hidden; box-shadow: 0 15px 30px rgba(0, 210, 255, 0.2); border: 2px solid rgba(0, 210, 255, 0.3); position: relative; background: #0f172a;">
+            {% if user_profile.profile.image %}
+                <img src="{{ user_profile.profile.image.url }}" 
+                    style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;">
+            {% else %}
+                <div style="width: 100%; height: 100%; background: var(--metallic-gradient); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; font-weight: 900;">
+                    {{ user_profile.username|first|upper }}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div style="flex-grow: 1;">
+            <h1 class="text-gradient" style="font-size: 2.8rem; margin: 0; letter-spacing: -1px;">{{ user_profile.username }}</h1>
+            <p style="color: var(--text-muted); margin: 8px 0 15px 0; font-size: 1.1rem;">
+                <span style="color: var(--primary); font-weight: 700;">Citizen Creator</span> • Joined {{ user_profile.date_joined|date:"F Y" }}
+            </p>
+            
+            <div style="display: flex; gap: 20px;">
+                <div style="background: rgba(255,255,255,0.05); padding: 6px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                    <strong style="color: white;">{{ user_profile.profile.followers.count }}</strong> <span style="font-size: 0.75rem; color: var(--text-muted); letter-spacing: 1px;">FOLLOWERS</span>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 6px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                    <strong style="color: white;">{{ user_profile.profile.following.count }}</strong> <span style="font-size: 0.75rem; color: var(--text-muted); letter-spacing: 1px;">FOLLOWING</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            {% if request.user != user_profile %}
+                <a href="{% url 'toggle_follow' user_profile.username %}" class="btn-primary" 
+                   style="padding: 14px 35px; border-radius: 12px; text-decoration: none; display: inline-block; transition: 0.3s;
+                   {% if request.user.profile in user_profile.profile.followers.all %} background: rgba(255,255,255,0.1); border: 1px solid #fb7185; color: #fb7185; {% endif %}">
+                    {% if request.user.profile in user_profile.profile.followers.all %}
+                        Unfollow Node
+                    {% else %}
+                        Follow Node
+                    {% endif %}
+                </a>
+            {% else %}
+                <a href="{% url 'edit_profile' %}" class="btn-primary" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 14px 35px; border-radius: 12px; text-decoration: none; display: inline-block;">
+                    Edit Studio
+                </a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div style="display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: start;">
+        
+        <aside style="position: sticky; top: 20px;">
+            <div class="project-card" style="padding: 30px; border-radius: 20px;">
+                <h4 style="color: var(--primary); margin-top: 0; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-weight: 800; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 20px;">
+                    Technical Stack
+                </h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    {% if user_profile.profile.skills %}
+                        {% for skill in user_profile.profile.skills.split %}
+                            <span style="background: rgba(0, 210, 255, 0.05); padding: 6px 14px; border-radius: 8px; font-size: 0.85rem; border: 1px solid rgba(0, 210, 255, 0.2); color: white; font-family: monospace;">
+                                {{ skill|cut:"," }}
+                            </span>
+                        {% endfor %}
+                    {% else %}
+                        <p style="color: var(--text-muted); font-size: 0.85rem; font-style: italic;">No capabilities indexed.</p>
+                    {% endif %}
+                </div>
+                
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <h4 style="color: var(--primary); margin-top: 0; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-weight: 800; margin-bottom: 10px;">Bio</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                        {{ user_profile.profile.bio|default:"This creator hasn't drafted a bio yet." }}
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <main>
+            <h3 style="margin-top: 0; margin-bottom: 30px; letter-spacing: 1.5px; color: var(--text-main); text-transform: uppercase; font-size: 1rem; display: flex; align-items: center; gap: 15px;">
+                Published Blueprints 
+                <span style="height: 1px; background: rgba(255,255,255,0.1); flex-grow: 1;"></span>
+            </h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;">
+                {% for idea in user_ideas %}
+                    <div class="project-card" style="padding: 20px; transition: 0.3s; height: 100%; display: flex; flex-direction: column;">
+                        {% if idea.cover_image %}
+                            <div style="width: 100%; height: 160px; overflow: hidden; border-radius: 12px; margin-bottom: 20px;">
+                                <img src="{{ idea.cover_image.url }}" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        {% else %}
+                            <div style="width: 100%; height: 160px; background: rgba(15, 23, 42, 0.5); border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(255,255,255,0.1);">
+                                <span style="color: var(--text-muted); font-size: 0.75rem; letter-spacing: 1px;">NO_VISUAL_ASSET</span>
+                            </div>
+                        {% endif %}
+                        
+                        <h4 style="margin: 0 0 10px 0; font-size: 1.25rem;">
+                            <a href="{% url 'idea_detail' idea.pk %}" style="text-decoration: none; color: white;">{{ idea.title }}</a>
+                        </h4>
+                        
+                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px; flex-grow: 1;">
+                            {{ idea.content|truncatewords:15 }}
+                        </p>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05);">
+                            <span style="font-size: 0.7rem; color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">
+                                {{ idea.get_category_display }}
+                            </span>
+                            <a href="{% url 'idea_detail' idea.pk %}" class="text-gradient" style="text-decoration: none; font-size: 0.85rem; font-weight: 700;">View File ↗</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px; background: rgba(255,255,255,0.02); border-radius: 20px; border: 1px dashed rgba(255,255,255,0.1);">
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">This creator's studio is currently silent.</p>
+                        {% if request.user == user_profile %}
+                            <a href="{% url 'post_idea' %}" class="btn-primary" style="text-decoration: none; display: inline-block;">Broadcast First Blueprint</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

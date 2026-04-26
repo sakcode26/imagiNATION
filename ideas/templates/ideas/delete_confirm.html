@@ -1,0 +1,23 @@
+{% extends "ideas/base.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 100px auto; text-align: center;">
+    <div class="project-card" style="padding: 40px; border: 1px solid #fb7185;">
+        <h2 style="color: #fb7185; margin-top: 0;">Confirm Deletion</h2>
+        <p style="color: var(--text-main); margin-bottom: 30px;">
+            Are you sure you want to permanently delete <strong>"{{ idea.title }}"</strong>? This action cannot be undone.
+        </p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary" style="background: #fb7185; border: none; width: 100%; padding: 15px; cursor: pointer;">
+                Yes, Wipe Blueprint
+            </button>
+        </form>
+        
+        <a href="{% url 'idea_detail' idea.pk %}" style="display: block; margin-top: 20px; color: var(--text-muted); text-decoration: none;">
+            Abort & Go Back
+        </a>
+    </div>
+</div>
+{% endblock %}

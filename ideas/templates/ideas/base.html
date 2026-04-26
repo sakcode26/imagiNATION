@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@900&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}imagiNATION{% endblock %}</title>
+    <style>
+
+        @keyframes shimmer {
+        0% { background-position: -468px 0; }
+        100% { background-position: 468px 0; }
+    }
+
+        .logo:hover .logo-imagi {
+        filter: drop-shadow(0 0 15px #00f2fe);
+        animation: wave 2s ease-in-out infinite;
+    }
+
+    .nation-hexagon {
+    width: 20px;
+    height: 11.55px;
+    background-color: var(--primary);
+    margin: 5.77px 0;
+    position: relative;
+    display: inline-block;
+    margin-right: 10px;
+
+    }
+    
+    .nation-hexagon:before, .nation-hexagon:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+    }
+    .nation-hexagon:before { bottom: 100%; border-bottom: 5.77px solid var(--primary); }
+.nation-hexagon:after { top: 100%; width: 0; border-top: 5.77px solid var(--primary); }
+
+    .tag-tech { border-color: #00d2ff; color: #00d2ff; background: rgba(0, 210, 255, 0.1); }
+    .tag-lit { border-color: #a855f7; color: #a855f7; background: rgba(168, 85, 247, 0.1); }
+    .tag-social { border-color: #22c55e; color: #22c55e; background: rgba(34, 197, 94, 0.1); }
+
+    .value-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 16px;
+    transition: 0.4s;
+}
+
+.value-card:hover {
+    background: rgba(30, 41, 59, 0.7);
+    border-color: var(--primary);
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1);
+}
+
+    @keyframes wave {
+        0%, 100% { transform: skewX(0deg); }
+        50% { transform: skewX(-10deg) scale(1.05); }
+    }
+
+    h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 0.5em;
+    }
+
+    h2 {
+        position: relative;
+        padding-bottom: 10px;
+        font-weight: 700;
+    }
+
+    /* A subtle "blueprint line" under H2 headers */
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: var(--primary);
+        border-radius: 2px;
+    }
+
+    @keyframes pulse-bg {
+    0% { background-color: rgba(0, 210, 255, 0.02); }
+    50% { background-color: rgba(0, 210, 255, 0.08); }
+    100% { background-color: rgba(0, 210, 255, 0.02); }
+}
+
+    .hero-banner {
+    animation: pulse-bg 4s infinite ease-in-out;
+    }
+
+    .loading-placeholder {
+        background: #1e293b;
+        background-image: linear-gradient(to right, #1e293b 0%, #334155 20%, #1e293b 40%, #1e293b 100%);
+        background-repeat: no-repeat;
+        background-size: 800px 104px;
+        animation: shimmer 1.5s linear infinite forwards;
+    }
+
+        ::-webkit-scrollbar {
+        width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--bg), var(--primary), var(--bg));
+            border-radius: 10px;
+            border: 2px solid var(--bg);
+        }
+
+        nav {
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            background: rgba(15, 23, 42, 0.75);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --accent: #00f2fe;
+            --bg: #0f172a; 
+            --card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass: rgba(15, 23, 42, 0.9);
+            --metallic-gradient: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+        }
+
+        /* 1. GLOBAL RESET & BG */
+        html, body {
+            background-color: var(--bg) !important;
+            color: var(--text-main) !important;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a) !important;
+            background-attachment: fixed !important;
+        }
+
+        * { transition: all 0.3s ease; }
+
+           ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+        /* 2. NAVIGATION STYLES */
+        nav {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 1rem 10%; 
+            background: var(--glass); 
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* "imagi" - Italic, Wavy, Greenish */
+        .logo-imagi {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #00f2fe; /* Bright Cyan-Green */
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+            margin-right: -2px;
+        }
+
+        /* "NATION" - Bold, Metallic */
+        .logo-nation {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--metallic-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Abstract Icon - A glowing "Spark" node */
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            margin-left: 8px;
+            background: var(--primary);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            box-shadow: 0 0 15px var(--primary);
+            display: inline-block;
+        }
+
+        /* 3. DROPDOWN FIXES */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--card) !important; /* Metallic Dark instead of White */
+            min-width: 200px;
+            box-shadow: 0px 12px 24px rgba(0,0,0,0.4);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 100;
+            top: 110%;
+            left: 0;
+            overflow: hidden;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown:hover .dropdown-content { display: block !important; }
+
+        .dropdown-content a {
+            color: var(--text-main) !important;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* The styling for when you ARE following someone */
+        .btn-unfollow {
+            background: rgba(255,255,255,0.1) !important;
+            border: 1px solid #fb7185 !important;
+            color: #fb7185 !important;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(0, 210, 255, 0.1) !important;
+            color: var(--primary) !important;
+        }
+
+        /* 4. COMPONENTS */
+        .project-card {
+            background: var(--card) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .btn-primary {
+            background: var(--metallic-gradient);
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.15), 
+                0 0 60px rgba(0, 210, 255, 0.05);
+            }
+
+        .text-gradient {
+            background: var(--metallic-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* Alert Messages Styling */
+        .alert {
+            background: rgba(0, 210, 255, 0.1) !important;
+            color: var(--primary) !important;
+            border: 1px solid var(--primary) !important;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-imagi">imagi</span>
+            <span class="logo-nation"> NATION </span>
+        </a>
+        <div style="display: flex; align-items: center; gap: 25px;">
+            {% if user.is_authenticated %}
+                <div class="dropdown" style="position: relative;">
+                    <button style="background: none; border: none; color: var(--text-main); font-weight: 600; cursor: pointer; padding: 10px; font-size: 0.95rem;">
+                        Explore ▾
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="{% url 'home' %}">All Projects</a>
+                        <a href="{% url 'home' %}?category=TECH">Tech & Coding</a>
+                        <a href="{% url 'home' %}?category=SOCIAL">Social Impact</a>
+                        <a href="{% url 'home' %}?category=ARTS">Visual Arts</a>
+                        <a href="{% url 'home' %}?category=LIT">Literature</a>
+                    </div>
+                </div>
+
+
+                <a href="{% url 'profile' user.username %}" style="text-decoration: none; color: var(--text-main); font-weight: 600;">My Studio</a>
+
+                <div style="display: flex; align-items: center; gap: 15px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.1);">
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">Hi, <strong style="color: var(--primary);">{{ user.username }}</strong></span>
+                    <a href="{% url 'post_idea' %}" class="btn-primary" style="font-size: 0.85rem;">+ Share Idea</a>
+                    
+                    <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+                        {% csrf_token %}
+                        <button type="submit" style="background: rgba(225, 29, 72, 0.1); border: 1px solid rgba(225, 29, 72, 0.2); color: #fb7185; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.8rem;">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            {% else %}
+                <a href="{% url 'login' %}" style="text-decoration: none; color: var(--text-main); font-weight: 600;">Login</a>
+                <a href="{% url 'signup' %}" class="btn-primary">Join the Hub</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <button id="backToTop" style="display: none; position: fixed; bottom: 30px; right: 30px; background: var(--metallic-gradient); color: white; border: none; padding: 15px; border-radius: 50%; cursor: pointer; z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+    ↑
+    </button>
+
+    <script>
+        const btn = document.getElementById('backToTop');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+        btn.onclick = function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        };
+    </script>
+    <footer style="margin-top: 100px; padding: 60px 20px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center;">
+    <div style="margin-bottom: 20px;">
+        <span class="logo-imagi">imagi</span><span class="logo-nation">NATION</span>
+    </div>
+    <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 400px; margin: 0 auto 20px auto;">
+        A decentralized ecosystem for creative intelligence and technical blueprints.
+    </p>
+    <div style="font-family: 'Courier New', monospace; font-size: 0.75rem; color: var(--primary); letter-spacing: 2px;">
+        SYSTEM STATUS: <span style="color: #22c55e;">OPERATIONAL</span> | NODES ACTIVE: {{ user_count|default:"1" }}
+    </div>
+    <p style="margin-top: 30px; font-size: 0.8rem; color: rgba(255,255,255,0.2);">
+        © 2026 imagiNATION. Built for the talented.
+    </p>
+    </footer>
+    </body>
+</html>

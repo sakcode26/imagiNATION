@@ -1,0 +1,78 @@
+{% extends "ideas/base.html" %}
+
+{% block content %}
+<div style="min-height: 85vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+    <div class="auth-card">
+        
+        <h2 style="text-align: center; margin-bottom: 10px; font-weight: 800; background: var(--metallic-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.2rem; letter-spacing: -1px;">
+            Join the Nation
+        </h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem;">Start your journey as a creator</p>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px;">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                            <p style="color: #fb7185; font-size: 0.75rem; margin-top: 5px;">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px; padding: 14px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;">
+                Create Citizen Account
+            </button>
+        </form>
+
+        <p style="text-align: center; margin-top: 25px; font-size: 0.9rem; color: var(--text-muted);">
+            Already registered? <a href="{% url 'login' %}" style="color: var(--primary); text-decoration: none; font-weight: 700;">Login Here</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    /* We reuse the styles to keep the Metallic theme consistent */
+    @keyframes cardSlideIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .auth-card {
+        background: var(--glass); 
+        backdrop-filter: blur(25px); 
+        padding: 45px; 
+        border-radius: 30px; 
+        border: 1px solid rgba(255,255,255,0.1); 
+        width: 100%; 
+        max-width: 480px; /* Slightly wider for signup to handle long password error messages */
+        box-shadow: 0 30px 60px -12px rgba(0,0,0,0.6);
+        animation: cardSlideIn 0.6s ease-out;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid #334155;
+        border-radius: 12px;
+        color: white;
+        box-sizing: border-box;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        outline: none;
+    }
+
+    .helptext { display: none; }
+</style>
+{% endblock %}

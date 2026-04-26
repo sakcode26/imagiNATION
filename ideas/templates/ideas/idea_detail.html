@@ -1,0 +1,146 @@
+{% extends "ideas/base.html" %}
+
+{% block content %}
+<div style="max-width: 850px; margin: 40px auto; padding: 0 20px;">
+    
+    {% if idea.author == user %}
+    <div style="margin-bottom: 20px; display: flex; gap: 15px; animation: cardSlideUp 0.4s ease-out;">
+        <a href="{% url 'edit_idea' idea.pk %}" class="btn-primary" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 10px 20px; font-size: 0.8rem; text-decoration: none; border-radius: 8px;">
+            ⚙️ Edit Blueprint
+        </a>
+        <a href="{% url 'delete_idea' idea.pk %}" style="color: #fb7185; text-decoration: none; font-size: 0.8rem; font-weight: bold; align-self: center; padding: 10px;">
+            Delete
+        </a>
+    </div>
+    {% endif %}
+
+    <a href="{% url 'home' %}" style="color: var(--primary); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 30px; transition: 0.3s;" onmouseover="this.style.transform='translateX(-5px)'" onmouseout="this.style.transform='translateX(0)'">
+        ← Return to the Nation
+    </a>
+    
+    <article class="project-card" style="padding: 40px; border-radius: 24px; background: rgba(30, 41, 59, 0.3); border: 1px solid rgba(255,255,255,0.05);">
+        <header style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 30px; margin-bottom: 30px;">
+            <span style="background: rgba(0, 210, 255, 0.1); color: var(--primary); padding: 6px 16px; border-radius: 100px; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; border: 1px solid rgba(0, 210, 255, 0.2);">
+                {{ idea.get_category_display }}
+            </span>
+            <h1 class="text-gradient" style="font-size: 3.2rem; margin: 20px 0 10px 0; letter-spacing: -1.5px; line-height: 1.1;">{{ idea.title }}</h1>
+            <p style="color: var(--text-muted); font-size: 1rem;">
+                Initiated by <strong style="color: var(--primary);">{{ idea.author.username }}</strong> • {{ idea.created_at|date:"F d, Y" }}
+            </p>
+        </header>
+
+        {% if idea.blueprint_file %}
+        <div style="margin-bottom: 40px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.1); padding: 25px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h4 style="margin: 0; color: var(--text-main);">📦 Source Blueprints</h4>
+                <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: var(--text-muted);">Technical assets available for download</p>
+            </div>
+            <a href="{{ idea.blueprint_file.url }}" class="btn-primary" style="font-size: 0.9rem; padding: 12px 24px; text-decoration: none; border-radius: 10px;">
+                Download Assets
+            </a>
+        </div>
+        {% endif %}
+
+        <div style="display: flex; gap: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 30px;">
+            <button onclick="openTab('summary')" class="tab-btn active">Overview</button>
+            <button onclick="openTab('technical')" class="tab-btn">Technical Specs</button>
+            <button onclick="openTab('collaboration')" class="tab-btn">Collaboration</button>
+        </div>
+
+        <div id="summary" class="tab-content">
+            <div style="font-size: 1.1rem; line-height: 1.8; color: var(--text-main); white-space: pre-wrap;">
+                {{ idea.content }}
+            </div>
+        </div>
+
+        <div id="technical" class="tab-content" style="display: none;">
+            <div style="background: rgba(0,0,0,0.2); padding: 25px; border-radius: 16px; border-left: 4px solid var(--primary);">
+                <h4 style="color: var(--primary); margin-top: 0; letter-spacing: 1px;">SYSTEM ARCHITECTURE</h4>
+                <p style="color: var(--text-main); line-height: 1.6;">This section outlines the technical stack used for <strong>{{ idea.title }}</strong>. Refer to the downloaded blueprints for specific code logic and environment variables.</p>
+                <ul style="color: var(--text-muted); font-size: 0.95rem; margin-top: 15px;">
+                    <li>Domain: {{ idea.get_category_display }}</li>
+                    <li>Status: Active Development</li>
+                    <li>Asset Type: {% if idea.blueprint_file %}Attached Archive{% else %}Documentation Only{% endif %}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="collaboration" class="tab-content" style="display: none;">
+            {% if idea.looking_for_collaborators %}
+            <div style="background: rgba(0, 210, 255, 0.05); border: 1px solid rgba(0, 210, 255, 0.2); padding: 30px; border-radius: 20px; text-align: center;">
+                <h3 style="margin-top: 0; color: var(--primary); letter-spacing: 1px;">🤝 RECRUITMENT OPEN</h3>
+                <p style="color: var(--text-main);">The author is seeking talent to scale this project. Connect via secure node:</p>
+                <strong style="color: white; font-family: monospace; background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 5px;">{{ idea.author.email }}</strong>
+            </div>
+            {% else %}
+            <p style="color: var(--text-muted); text-align: center; padding: 20px;">This project is currently being developed internally by {{ idea.author.username }}.</p>
+            {% endif %}
+        </div>
+    </article>
+
+    <section style="margin-top: 60px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 40px;">
+        <h3 style="margin-bottom: 30px; color: var(--text-main); font-size: 1.5rem;">Discussion Area ({{ comments.count }})</h3>
+
+        {% if user.is_authenticated %}
+            <form method="post" style="margin-bottom: 50px;">
+                {% csrf_token %}
+                <textarea name="text" rows="4" placeholder="Contribute your perspective..." 
+                    style="width: 100%; border-radius: 16px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.1); padding: 20px; color: white; font-family: inherit; resize: none; outline: none; transition: 0.3s;"
+                    onfocus="this.style.borderColor='var(--primary)'; this.style.background='rgba(15, 23, 42, 0.8)'"
+                    onblur="this.style.borderColor='rgba(255,255,255,0.1)'; this.style.background='rgba(15, 23, 42, 0.6)'"></textarea>
+                <button type="submit" class="btn-primary" style="margin-top: 15px; cursor: pointer; width: 200px; padding: 12px; border-radius: 10px;">
+                    Post Comment
+                </button>
+            </form>
+        {% else %}
+            <div style="background: rgba(255,255,255,0.03); padding: 25px; border-radius: 16px; text-align: center; border: 1px dashed rgba(255,255,255,0.1); margin-bottom: 40px;">
+                <p style="color: var(--text-muted); margin: 0;">
+                    <a href="{% url 'login' %}" style="color: var(--primary); font-weight: 700; text-decoration: none;">Authenticate</a> to join the discussion.
+                </p>
+            </div>
+        {% endif %}
+
+        {% for comment in comments %}
+            <div style="margin-bottom: 30px; display: flex; gap: 20px;">
+                <div style="width: 45px; height: 45px; background: var(--metallic-gradient); color: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; box-shadow: 0 5px 15px rgba(0,210,255,0.2);">
+                    {{ comment.author.username|slice:":1"|upper }}
+                </div>
+                <div style="background: rgba(30, 41, 59, 0.5); padding: 20px; border-radius: 0 20px 20px 20px; flex-grow: 1; border: 1px solid rgba(255,255,255,0.05);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <strong style="font-size: 0.95rem; color: var(--primary);">{{ comment.author.username }}</strong>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">{{ comment.created_at|timesince }} ago</span>
+                    </div>
+                    <p style="margin: 0; color: var(--text-main); line-height: 1.6; font-size: 0.95rem;">{{ comment.text }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p style="color: var(--text-muted); font-style: italic; text-align: center; padding: 40px;">No entries in the discussion log yet.</p>
+        {% endfor %}
+    </section>
+</div>
+
+<script>
+    function openTab(tabName) {
+        let contents = document.getElementsByClassName("tab-content");
+        let buttons = document.getElementsByClassName("tab-btn");
+        for (let content of contents) content.style.display = "none";
+        for (let btn of buttons) btn.classList.remove("active");
+        
+        document.getElementById(tabName).style.display = "block";
+        event.currentTarget.classList.add("active");
+    }
+</script>
+
+<style>
+    .tab-btn {
+        background: none; border: none; color: var(--text-muted); 
+        padding: 10px 0; cursor: pointer; font-weight: 700; font-size: 1rem;
+        border-bottom: 2px solid transparent; transition: 0.3s;
+    }
+    .tab-btn.active {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+    }
+    .tab-btn:hover { color: white; }
+</style>
+{% endblock %}
