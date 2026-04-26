@@ -1,0 +1,39 @@
+# --- Virtual Environments ---
+# Your friends will build their own; don't upload yours.
+venv/
+env/
+.venv/
+ENV/
+
+# --- Django Specific ---
+# Ignore the local database so you don't overwrite each other's test data
+db.sqlite3
+db.sqlite3-journal
+
+# Ignore user-uploaded content (Profile pics, etc.)
+media/
+
+# Ignore gathered static files for production
+staticfiles/
+
+# --- Python / Compilation ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.log
+
+# --- OS Specific ---
+.DS_Store
+Thumbs.db
+
+# --- Security / Environment Variables ---
+# NEVER upload your secret keys or API credentials
+.env
+.secrets
+secrets.json
+
+# --- Data Science (Optional) ---
+# If you use Jupyter Notebooks for testing RAG/LLM logic
+.ipynb_checkpoints
